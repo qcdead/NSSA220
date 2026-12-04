@@ -41,6 +41,7 @@ def cvswriter (filename, data):
                 addrow.append("Distance")
                 addrow.append(f"{metric}")
                 addrow.append(f"{value}")
+            writer.writerow(addrow)
 
 
 def main():
