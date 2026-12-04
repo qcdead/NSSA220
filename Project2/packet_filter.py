@@ -1,4 +1,5 @@
 import ipaddress
+import compute_metrics
 HEADER_LABELS = "No.     Time           Source                Destination           Protocol Length Info" 
 
 # Logical flow:
@@ -173,9 +174,9 @@ def filter_file(filename):
 def main():
     returned = filter_file("Project2/Captures/Node1.txt")
     # print(returned)
-    for key in returned.keys():
-        print(f"{key}: {returned[key]}")
-        # break
-
+    # for key in returned.keys():
+        # print(f"{key}: {returned[key]}")
+    returned = filter_file("Project2/Captures/Node1.txt")
+    print(compute_metrics.compute(returned, "192.168.100.1"))
 if __name__ == "__main__":
     main()
