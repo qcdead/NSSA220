@@ -9,9 +9,9 @@ import csv
 
 def cvswriter (filename, data):
     nodenumer = filename[3]
-    cvsfilename = f"Node{nodenumer}_Filtered.cvs"
+    cvsfilename = f"Node{nodenumer}_Filtered.csv"
     count = 0
-    header = [ "Node, Category, Metric, Value"]
+    header = [ "Node", "Category", "Metric", "Value"]
     with open(cvsfilename, mode="w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(header)
@@ -43,7 +43,7 @@ def main ():
 
     print(f"Processing data")
     nodenumer = 0
-    while nodenumer > 4:
+    while nodenumer < 4:
         nodenumer += 1
         unfiltered_filename = f"Node{nodenumer}.txt"
         filtered = filter_file(unfiltered_filename)
