@@ -8,7 +8,7 @@ import csv
 
 
 def cvswriter (filename, data):
-    nodenumer = filename[4]
+    nodenumer = filename[13]
     cvsfilename = f"Node{nodenumer}_Filtered.csv"
     count = 0
     header = [ "Node", "Category", "Metric", "Value"]
