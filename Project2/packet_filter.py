@@ -119,6 +119,33 @@ def extract_header_content(header_content):
 
     return current_packet_dictionary, packet_id, packet_protocol, packet_info
 
+def export_filtered_packet(node_filename, header_content, packet_content_lines):
+    """
+    Takes in the filename, header content, and original read-in packet contents for a single packet and appends them to the filtered export for that node.
+    Pass only packets that have already been filtered in.
+    
+    :param str node_filename: Ex. Node1.txt.  Strips any directory paths    
+    :param str header_content: pre-formatted (as read in) Header line contents
+    :param list[str] packet_content_lines: List of the content lines for the given packet
+
+    :returns None:
+    
+    """
+    export_filename = f"{node_filename.split(".")[0]}_filtered.txt"  # Node1.txt > Node1
+    # mainly for testing but also prevents outputs from being created in a different directory than the file is ran in
+    if "/" in export_filename:
+        export_filename = export_filename.split("/")[-1]
+    elif "\\" in export_filename:
+        export_filename = export_filename.split("\\")[-1]
+
+    with open(export_filename, "a") as file:
+        file.write(f"{HEADER_LABELS}\n")
+        file.write(f"{header_content}\n")
+        file.write("\n")
+        for export_content_line in packet_content_lines:
+            file.write(f"{export_content_line}\n")
+        file.write("\n")
+
 
 def filter_file(filename):
     """Filters only ICMP echo request and echo reply traffic from Project 2 node text files, discards junk columns, pulls out params, and converts as needed from hexadecimal before saving to a dictionary.
@@ -142,6 +169,7 @@ def filter_file(filename):
                 if not first_packet:
                     if line != "" and packet_protocol.lower() == "icmp" and ("reply" in packet_info.lower() or "request" in packet_info.lower()):
                         parse_packet_params(current_packet_content, current_packet_dictionary)
+                        export_filtered_packet(filename, current_packet_original_header_content, current_packet_original_output)
                         
                         # Finally, add the now completed packet to the dictionary of packets
                         packets[packet_id] = current_packet_dictionary
@@ -158,12 +186,15 @@ def filter_file(filename):
                 current_packet_dictionary, packet_id, packet_protocol, packet_info = extract_header_content(line)
 
                 current_packet_content = list() # Reset to blank list to clear the last packet's content data
+                current_packet_original_header_content = line
+                current_packet_original_output = list()
 
                 # Reset flag
                 next_is_header_content = False
             
             # If this line is part of a packet's content and not blank
             elif not next_is_header_content and HEADER_LABELS not in line and line != "":
+                current_packet_original_output.append(line)
                 line = line.split("   ")[0]  # Remove the ascii line (only place where 3 seperating spaces occur in the file) seperately bc some of the lines have spaces in their ascii conversions
                 for byte in line.split()[1:]: # Discard the unneeded identifer column from the export
                     current_packet_content.append(byte)
@@ -172,11 +203,11 @@ def filter_file(filename):
 
 
 def main():
-    returned = filter_file("Project2/Captures/Node1.txt")
+    returned = filter_file("Captures/Node1.txt")
     # print(returned)
     # for key in returned.keys():
-        # print(f"{key}: {returned[key]}")
-    returned = filter_file("Project2/Captures/Node1.txt")
+    #     print(f"{key}: {returned[key]}")
+    # returned = filter_file("Project2/Captures/Node1.txt")
     print(compute_metrics.compute(returned, "192.168.100.1"))
 if __name__ == "__main__":
     main()
