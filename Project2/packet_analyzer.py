@@ -8,17 +8,19 @@ import csv
 
 
 def cvswriter (filename, data):
-    nodenumer = filename[3]
+    nodenumer = filename[4]
     cvsfilename = f"Node{nodenumer}_Filtered.csv"
     count = 0
     header = [ "Node", "Category", "Metric", "Value"]
     with open(cvsfilename, mode="w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(header)
+        #to make sure its actually running:
+        print(f"proccessing {cvsfilename}...")
         #itterate over list of computed metrics
         for metric, value  in data.items():
             #reset/create blank addable row
-            addrow = [cvsfilename[3]]
+            addrow = [cvsfilename[4]]
             # add category tag by count
             count +=1
             if count < 8:
@@ -45,9 +47,16 @@ def main ():
     nodenumer = 0
     while nodenumer < 4:
         nodenumer += 1
-        unfiltered_filename = f"Node{nodenumer}.txt"
+        unfiltered_filename = f"Captures/Node{nodenumer}.txt"
         filtered = filter_file(unfiltered_filename)
-        data_computed = compute(filtered)
+        if nodenumer == 1:
+            data_computed = compute(filtered, "192.168.100.1")
+        elif nodenumer == 2:
+            data_computed = compute(filtered, "192.168.100.2")
+        elif nodenumer == 3:
+            data_computed = compute(filtered, "192.168.200.1")
+        elif nodenumer == 4:
+            data_computed = compute(filtered, "192.168.200.2")
         cvswriter(unfiltered_filename, data_computed)
     print("data computed")
 
