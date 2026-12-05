@@ -7,20 +7,20 @@ from compute_metrics import *
 import csv
 
 
-def cvswriter (filename, data):
+def csvwriter(filename, data):
     nodenumer = filename[13]
-    cvsfilename = f"Node{nodenumer}_Output.csv"
+    csvfilename = f"Node{nodenumer}_Output.csv"
     count = 0
     header = [ "Node", "Category", "Metric", "Value"]
-    with open(cvsfilename, mode="w", newline="") as file:
+    with open(csvfilename, mode="w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(header)
         #to make sure its actually running:
-        print(f"proccessing {cvsfilename}...")
+        print(f"proccessing {csvfilename}...")
         #itterate over list of computed metrics
         for metric, value  in data.items():
             #reset/create blank addable row
-            addrow = [cvsfilename[4]]
+            addrow = [csvfilename[4]]
             # add category tag by count
             count +=1
             if count < 8:
@@ -41,7 +41,7 @@ def cvswriter (filename, data):
             writer.writerow(addrow)
 
 
-def main ():
+def main():
 
     print(f"Processing data")
     nodenumer = 0
@@ -57,7 +57,7 @@ def main ():
             data_computed = compute(filtered, "192.168.200.1")
         elif nodenumer == 4:
             data_computed = compute(filtered, "192.168.200.2")
-        cvswriter(unfiltered_filename, data_computed)
+        csvwriter(unfiltered_filename, data_computed)
     print("data computed")
 
 
