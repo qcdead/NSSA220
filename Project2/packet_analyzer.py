@@ -1,11 +1,7 @@
 #!/bin/python
-from packet_filter import *
+from filter_packets import *
 from compute_metrics import *
-
-
-# import for csv writing
-import csv
-
+import csv # import for csv writing
 
 def csvwriter(filename, data):
     nodenumer = filename[13]
